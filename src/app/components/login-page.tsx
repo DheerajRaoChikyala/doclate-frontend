@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { FileText, Eye, EyeOff, Mail, Lock, ArrowRight, Chrome } from "lucide-react";
+import { FileText, Eye, EyeOff, Mail, Lock, ArrowRight, User } from "lucide-react";
 import { Button } from "./ui/button";
 import { toast } from "sonner";
+import { authApi, ApiError } from "../services/api-client";
 
 type Mode = "login" | "signup";
 
@@ -13,15 +14,42 @@ export function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [username, setUsername] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError("");
+
+    try {
+      if (mode === "signup") {
+        await authApi.register({
+          username: username || email.split("@")[0],
+          email,
+          password,
+        });
+        toast.success("Account created", { description: "Signing you in..." });
+        // Auto-login after registration
+        await authApi.login(username || email.split("@")[0], password);
+      } else {
+        // Django JWT accepts username — user can type username or email
+        await authApi.login(email, password);
+      }
+      toast.success("Welcome to Doclate");
       navigate("/");
-    }, 1000);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        const data = err.data as Record<string, unknown>;
+        const detail = data?.detail || data?.non_field_errors || data?.username || data?.email || data?.password;
+        setError(Array.isArray(detail) ? detail.join(", ") : String(detail || "Authentication failed"));
+      } else {
+        setError("Cannot connect to server. Is the backend running?");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -103,17 +131,41 @@ export function LoginPage() {
             <div className="flex-1 h-px bg-gray-200" />
           </div>
 
+          {/* Error banner */}
+          {error && (
+            <div className="mb-3 p-3 bg-red-50 border border-red-200 rounded-lg text-[12px] text-red-700">
+              {error}
+            </div>
+          )}
+
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-3">
+            {mode === "signup" && (
+              <div>
+                <label className="text-[12px] text-gray-700 mb-1 block" style={{ fontWeight: 500 }}>Username</label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <input
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="johndoe"
+                    className="w-full h-10 pl-10 pr-4 bg-[#f8f9fb] rounded-lg text-[13px] border border-gray-200 outline-none focus:ring-2 focus:ring-[#030213]/10 focus:border-gray-300"
+                  />
+                </div>
+              </div>
+            )}
             <div>
-              <label className="text-[12px] text-gray-700 mb-1 block" style={{ fontWeight: 500 }}>Work email</label>
+              <label className="text-[12px] text-gray-700 mb-1 block" style={{ fontWeight: 500 }}>
+                {mode === "login" ? "Username or email" : "Work email"}
+              </label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
-                  type="email"
+                  type={mode === "signup" ? "email" : "text"}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
+                  placeholder={mode === "login" ? "admin or you@company.com" : "you@company.com"}
                   required
                   className="w-full h-10 pl-10 pr-4 bg-[#f8f9fb] rounded-lg text-[13px] border border-gray-200 outline-none focus:ring-2 focus:ring-[#030213]/10 focus:border-gray-300"
                 />

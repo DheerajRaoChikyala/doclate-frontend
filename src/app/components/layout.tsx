@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { useAppState } from "../data/app-context";
+import { isAuthenticated, clearTokens } from "../services/api-client";
 
 const navItems = [
   { label: "Dashboard", icon: Home, path: "/" },
@@ -379,7 +380,7 @@ export function Layout() {
                     </button>
                     <div className="border-t border-gray-100 mt-1 pt-1">
                       <button
-                        onClick={() => { navigate("/login"); setShowUserMenu(false); }}
+                        onClick={() => { clearTokens(); navigate("/login"); setShowUserMenu(false); }}
                         className="w-full flex items-center gap-2.5 px-4 py-2.5 text-[12px] text-red-600 hover:bg-red-50"
                       >
                         <LogOut className="w-3.5 h-3.5" /> Sign out

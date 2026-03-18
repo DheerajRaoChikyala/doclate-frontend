@@ -3174,7 +3174,7 @@ export function EditorPage() {
                   className="text-[10px] h-7 px-3 bg-indigo-600 hover:bg-indigo-700"
                   onClick={() => setMobileSheetOpen(true)}
                 >
-                  Open Panel
+                  {docType === "Tax Invoice" ? "Features" : "Properties"}
                 </Button>
               </div>
             </div>

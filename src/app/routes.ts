@@ -2,22 +2,15 @@ import { createBrowserRouter } from "react-router";
 import { RootProvider } from "./components/root-provider";
 import { Layout } from "./components/layout";
 import { Dashboard } from "./components/dashboard";
-import { FilesPage } from "./components/files-page";
-import { TemplatesPage } from "./components/templates-page";
-import { DocumentDetail } from "./components/document-detail";
-import { EditorPage } from "./components/editor-page";
-import { FormFillPage } from "./components/form-fill-page";
-import { SettingsPage } from "./components/settings-page";
-import { ExportsPage } from "./components/exports-page";
-import { LoginPage } from "./components/login-page";
 import { NotFound } from "./components/not-found";
-import { ProfilePage } from "./components/profile-page";
-import { SigningPage } from "./components/signing-page";
-import { SigningRequestDetail } from "./components/signing-request-detail";
-import { SigningWizard } from "./components/signing-wizard";
-import { SignerExperience } from "./components/signer-experience";
-import { SignidedVerify } from "./components/signided-verify";
-import { ProductPage } from "./components/product-page";
+
+// Lazy-loaded routes for code splitting — each becomes a separate chunk
+const lazyPage = (loader: () => Promise<Record<string, unknown>>, name: string) => ({
+  lazy: async () => {
+    const mod = await loader();
+    return { Component: mod[name] as React.ComponentType };
+  },
+});
 
 export const router = createBrowserRouter([
   {
@@ -27,36 +20,36 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "product",
-        Component: ProductPage,
+        ...lazyPage(() => import("./components/product-page"), "ProductPage"),
       },
       {
         path: "login",
-        Component: LoginPage,
+        ...lazyPage(() => import("./components/login-page"), "LoginPage"),
       },
       {
         path: "sign/:token",
-        Component: SignerExperience,
+        ...lazyPage(() => import("./components/signer-experience"), "SignerExperience"),
       },
       {
         path: "verify",
-        Component: SignidedVerify,
+        ...lazyPage(() => import("./components/signided-verify"), "SignidedVerify"),
       },
       {
         id: "layout",
         Component: Layout,
         children: [
           { index: true, Component: Dashboard },
-          { path: "files", Component: FilesPage },
-          { path: "templates", Component: TemplatesPage },
-          { path: "documents/:id", Component: DocumentDetail },
-          { path: "editor/:id", Component: EditorPage },
-          { path: "form-fill/:templateId", Component: FormFillPage },
-          { path: "settings", Component: SettingsPage },
-          { path: "exports", Component: ExportsPage },
-          { path: "profile", Component: ProfilePage },
-          { path: "signing", Component: SigningPage },
-          { path: "signing/new", Component: SigningWizard },
-          { path: "signing/:id", Component: SigningRequestDetail },
+          { path: "files", ...lazyPage(() => import("./components/files-page"), "FilesPage") },
+          { path: "templates", ...lazyPage(() => import("./components/templates-page"), "TemplatesPage") },
+          { path: "documents/:id", ...lazyPage(() => import("./components/document-detail"), "DocumentDetail") },
+          { path: "editor/:id", ...lazyPage(() => import("./components/editor-page"), "EditorPage") },
+          { path: "form-fill/:templateId", ...lazyPage(() => import("./components/form-fill-page"), "FormFillPage") },
+          { path: "settings", ...lazyPage(() => import("./components/settings-page"), "SettingsPage") },
+          { path: "exports", ...lazyPage(() => import("./components/exports-page"), "ExportsPage") },
+          { path: "profile", ...lazyPage(() => import("./components/profile-page"), "ProfilePage") },
+          { path: "signing", ...lazyPage(() => import("./components/signing-page"), "SigningPage") },
+          { path: "signing/new", ...lazyPage(() => import("./components/signing-wizard"), "SigningWizard") },
+          { path: "signing/:id", ...lazyPage(() => import("./components/signing-request-detail"), "SigningRequestDetail") },
           { path: "*", Component: NotFound },
         ],
       },
