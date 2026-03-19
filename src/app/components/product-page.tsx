@@ -460,16 +460,8 @@ export function ProductPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-gray-200/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-              <div className="w-9 h-9 bg-[#030213] rounded-xl flex items-center justify-center">
-                <FileText className="w-4.5 h-4.5 text-white" />
-              </div>
-              <div>
-                <span className="text-[16px] tracking-tight" style={{ fontWeight: 700 }}>Doclate</span>
-                <span className="text-[10px] text-gray-400 ml-1.5 bg-gray-100 px-1.5 py-0.5 rounded" style={{ fontWeight: 500 }}>
-                  by Aiyug Tech
-                </span>
-              </div>
+            <div className="flex items-center cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+              <img src="/brand/doclate-by-aiyug-color-light.svg" alt="Doclate by Aiyug" className="h-8" />
             </div>
 
             {/* Desktop nav links */}
@@ -495,7 +487,7 @@ export function ProductPage() {
                 Sign in
               </button>
               <button
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/login")}
                 className="text-[13px] text-white bg-[#030213] hover:bg-[#1a1a2e] px-5 py-2.5 rounded-xl transition-colors"
                 style={{ fontWeight: 600 }}
               >
@@ -524,7 +516,7 @@ export function ProductPage() {
               </a>
             ))}
             <button
-              onClick={() => { navigate("/"); setMobileNav(false); }}
+              onClick={() => { navigate("/login"); setMobileNav(false); }}
               className="w-full text-[14px] text-white bg-[#030213] py-3 rounded-xl mt-2"
               style={{ fontWeight: 600 }}
             >
@@ -656,9 +648,7 @@ export function ProductPage() {
                   {/* Sidebar mock */}
                   <div className="hidden md:flex flex-col w-[200px] bg-white border-r border-gray-100 p-3 gap-1">
                     <div className="flex items-center gap-2 px-3 py-2 mb-2">
-                      <div className="w-6 h-6 bg-[#030213] rounded flex items-center justify-center">
-                        <FileText className="w-3 h-3 text-white" />
-                      </div>
+                      <img src="/brand/doclate-mark-color-dark.svg" alt="Doclate" className="w-6 h-6" />
                       <span className="text-[12px]" style={{ fontWeight: 600 }}>Doclate</span>
                     </div>
                     <div className="bg-[#030213] text-white text-[11px] py-2 px-3 rounded-lg text-center mb-3" style={{ fontWeight: 500 }}>
@@ -858,7 +848,7 @@ export function ProductPage() {
                     <button
                       className="text-[11px] flex items-center gap-1 hover:gap-2 transition-all"
                       style={{ fontWeight: 600, color: t.color }}
-                      onClick={() => navigate("/templates")}
+                      onClick={() => navigate("/app/templates")}
                     >
                       Use template <ChevronRight className="w-3 h-3" />
                     </button>

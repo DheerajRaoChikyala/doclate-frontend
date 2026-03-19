@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48">
+  <g transform="translate(4,3)">
+    <rect x="11" y="1" width="26" height="36" rx="3" fill="none" stroke="#059669" stroke-width="2" opacity="0.18"/>
+    <rect x="6" y="5" width="26" height="36" rx="3" fill="none" stroke="#059669" stroke-width="2"/>
+    <line x1="12" y1="15" x2="26" y2="15" stroke="#059669" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+    <line x1="12" y1="22" x2="22" y2="22" stroke="#059669" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>
+    <rect x="12" y="28" width="16" height="10" rx="1.5" fill="none" stroke="#059669" stroke-width="1.4" opacity="0.28"/>
+    <line x1="20" y1="29" x2="20" y2="37" stroke="#059669" stroke-width="0.8" stroke-linecap="round" opacity="0.18"/>
+    <line x1="13" y1="33" x2="27" y2="33" stroke="#059669" stroke-width="0.8" stroke-linecap="round" opacity="0.18"/>
+  </g>
+  <text x="50" y="27" dominant-baseline="central" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="0.3" fill="#1A1A1A">Doclate</text>
+</svg>

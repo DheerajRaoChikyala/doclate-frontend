@@ -95,7 +95,7 @@ export function SignidedVerify() {
             </div>
             <div>
               <span className="text-[15px] text-gray-900" style={{ fontWeight: 600 }}>SignIDed</span>
-              <span className="text-[10px] text-muted-foreground ml-1.5 bg-gray-100 px-1.5 py-0.5 rounded">by Aiyug</span>
+              <img src="/brand/doclate-by-aiyug-color-light.svg" alt="by Aiyug" className="h-4 ml-1.5" />
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">

@@ -27,11 +27,11 @@ import { useAppState } from "../data/app-context";
 import { isAuthenticated, clearTokens } from "../services/api-client";
 
 const navItems = [
-  { label: "Dashboard", icon: Home, path: "/" },
-  { label: "Files", icon: FileText, path: "/files" },
-  { label: "Templates", icon: LayoutTemplate, path: "/templates" },
-  { label: "Signing", icon: PenTool, path: "/signing" },
-  { label: "Exports", icon: Download, path: "/exports" },
+  { label: "Dashboard", icon: Home, path: "/app" },
+  { label: "Files", icon: FileText, path: "/app/files" },
+  { label: "Templates", icon: LayoutTemplate, path: "/app/templates" },
+  { label: "Signing", icon: PenTool, path: "/app/signing" },
+  { label: "Exports", icon: Download, path: "/app/exports" },
 ];
 
 export function Layout() {
@@ -93,23 +93,11 @@ export function Layout() {
           <div className="h-16 flex items-center px-3 border-b border-gray-100">
             {sidebarCollapsed ? (
               <div className="flex flex-col items-center w-full gap-1">
-                <div className="w-8 h-8 bg-[#030213] rounded-lg flex items-center justify-center cursor-pointer" onClick={() => navigate("/")}>
-                  <FileText className="w-4 h-4 text-white" />
-                </div>
+                <img src="/brand/doclate-mark-color-light.svg" alt="Doclate" className="w-8 h-8 cursor-pointer" onClick={() => navigate("/app")} />
               </div>
             ) : (
-              <div className="flex items-center gap-2.5 cursor-pointer flex-1" onClick={() => navigate("/")}>
-                <div className="w-8 h-8 bg-[#030213] rounded-lg flex items-center justify-center">
-                  <FileText className="w-4 h-4 text-white" />
-                </div>
-                <div>
-                  <span className="text-[15px] tracking-tight" style={{ fontWeight: 600 }}>
-                    Doclate
-                  </span>
-                  <span className="text-[10px] text-muted-foreground ml-1.5 bg-muted px-1.5 py-0.5 rounded">
-                    by Aiyug
-                  </span>
-                </div>
+              <div className="flex items-center cursor-pointer flex-1" onClick={() => navigate("/app")}>
+                <img src="/brand/doclate-by-aiyug-color-light.svg" alt="Doclate by Aiyug" className="h-8" />
               </div>
             )}
             <button
@@ -125,7 +113,7 @@ export function Layout() {
             {sidebarCollapsed ? (
               <button
                 className="w-full h-9 flex items-center justify-center bg-[#030213] text-white rounded-lg hover:bg-[#1a1a2e] transition-colors"
-                onClick={() => navigate("/templates")}
+                onClick={() => navigate("/app/templates")}
                 title="New Doclate"
               >
                 <Plus className="w-4 h-4" />
@@ -133,7 +121,7 @@ export function Layout() {
             ) : (
               <Button
                 className="w-full justify-center gap-2"
-                onClick={() => navigate("/templates")}
+                onClick={() => navigate("/app/templates")}
               >
                 <Plus className="w-4 h-4" />
                 New Doclate
@@ -183,14 +171,14 @@ export function Layout() {
             )}
             {sidebarCollapsed && <div className="mt-4" />}
             <button
-              onClick={() => navigate("/settings")}
+              onClick={() => navigate("/app/settings")}
               title={sidebarCollapsed ? "Doclate Policies" : undefined}
               className={`w-full flex items-center ${sidebarCollapsed ? "justify-center" : ""} gap-3 px-3 py-2 rounded-lg text-[13px] transition-colors ${
-                isActive("/settings")
+                isActive("/app/settings")
                   ? "bg-[#f0f0f5] text-[#030213]"
                   : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
               }`}
-              style={{ fontWeight: isActive("/settings") ? 500 : 400 }}
+              style={{ fontWeight: isActive("/app/settings") ? 500 : 400 }}
             >
               <Settings className="w-4 h-4 shrink-0" />
               {!sidebarCollapsed && "Doclate Policies"}
@@ -278,7 +266,7 @@ export function Layout() {
                       <button
                         key={doc.id}
                         onClick={() => {
-                          navigate(`/documents/${doc.id}`);
+                          navigate(`/app/documents/${doc.id}`);
                           setShowSearchResults(false);
                           setSearchQuery("");
                         }}
@@ -373,7 +361,7 @@ export function Layout() {
                       <p className="text-[11px] text-muted-foreground">priya@aiyug.com · Admin</p>
                     </div>
                     <button
-                      onClick={() => { navigate("/profile"); setShowUserMenu(false); }}
+                      onClick={() => { navigate("/app/profile"); setShowUserMenu(false); }}
                       className="w-full flex items-center gap-2.5 px-4 py-2.5 text-[12px] text-gray-700 hover:bg-gray-50"
                     >
                       <User className="w-3.5 h-3.5" /> Profile & Identity

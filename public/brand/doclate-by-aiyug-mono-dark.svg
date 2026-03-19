@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="48" viewBox="0 0 300 48">
+  <g transform="translate(4,3)">
+    <rect x="11" y="1" width="26" height="36" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.18"/>
+    <rect x="6" y="5" width="26" height="36" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="12" y1="15" x2="26" y2="15" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+    <line x1="12" y1="22" x2="22" y2="22" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>
+    <rect x="12" y="28" width="16" height="10" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.28"/>
+    <line x1="20" y1="29" x2="20" y2="37" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.18"/>
+    <line x1="13" y1="33" x2="27" y2="33" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.18"/>
+  </g>
+  <text x="50" y="27" dominant-baseline="central" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" letter-spacing="0.3" fill="#FFFFFF">Doclate</text>
+  <text x="138" y="27" dominant-baseline="central" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" letter-spacing="0.3" fill="#666666">by</text>
+  <g transform="translate(158,11)">
+    <path d="M4 22 A18 18 0 0 1 22 4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M4 22 A13.5 13.5 0 0 1 17.5 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M4 22 A9 9 0 0 1 13 13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.25"/>
+  </g>
+  <text x="188" y="27" dominant-baseline="central" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" letter-spacing="0.5" fill="#FFFFFF">aiyug</text>
+</svg>
